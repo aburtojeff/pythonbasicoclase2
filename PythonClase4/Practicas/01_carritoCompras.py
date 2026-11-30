@@ -39,6 +39,7 @@ print(carrito[:3])
 print("\n=====Mostrar los 2 ultimos productos=========")
 print(carrito[-2:])
 
+print("\n===== agregar varios productos=========")
 carrito.extend(["Pan", "Huevos"])
 print(carrito)
 
