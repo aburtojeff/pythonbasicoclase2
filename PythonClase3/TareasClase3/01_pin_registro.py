@@ -7,7 +7,7 @@ for p in range(1,4):
     if pin == usuarioPIN:
         print("Acceso autorizado")
         break
-
+        
     elif pin != usuarioPIN:
             print("PIN incorrecto")
             print(f"Intentos restantes: {restantes}")
