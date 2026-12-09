@@ -33,4 +33,20 @@ salida = calcular_datos_venta(200, 3)
 print(salida)
 print(salida[0])
 
+def mostrar_separador(titulo):
+    print(f"============ {titulo.upper()} ===================")
 
+mostrar_separador("funcion terminar antes")
+def calcular_descuento_valido(monto):
+
+    if monto <= 0:
+        return 0
+
+    if monto >= 1000:
+        return monto * 0.15
+
+    return monto * 0.05
+
+print(calcular_descuento_valido(1500))
+print(calcular_descuento_valido(500))
+print(calcular_descuento_valido(0))
