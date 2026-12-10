@@ -21,7 +21,7 @@ def calcular_datos_venta(precio, cantidad):
     subtotal = calcular_subtotal(precio, cantidad)
     descuento = calcular_descuento(subtotal, 10)
     total = calcular_total(subtotal, descuento)
-    return subtotal, descuento, total
+    return subtotal, descuento, total 
 
 st, ds, t = calcular_datos_venta(200, 3)
 print("Subtotal", st)
@@ -50,3 +50,10 @@ def calcular_descuento_valido(monto):
 print(calcular_descuento_valido(1500))
 print(calcular_descuento_valido(500))
 print(calcular_descuento_valido(0))
+
+def mostrar_mensaje():
+    print("Operacion finalizada")
+
+resultado = mostrar_mensaje()
+print(resultado)
+
