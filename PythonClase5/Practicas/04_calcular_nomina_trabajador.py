@@ -1,49 +1,22 @@
-nomina = [
-    {
-        "nombre": "Juan",
-        "horas": 8,
-        "tarifa": 500,
-        "bono": 500
-    },
-    {
-        "nombre": "Mateo",
-        "horas": 5,
-        "tarifa": 500,
-        "bono": 300
-    },
-    {
-        "nombre": "Marcos",
-        "horas": 7,
-        "tarifa": 500,
-        "bono": 300
-    },
-    {
-        "nombre": "Lucas",
-        "horas": 4,
-        "tarifa": 500,
-        "bono": 360
-    }
-]
-
-def calcular_salario(nombre, horas, tarifa, bono = 0):
-    if horas and tarifa <= 0:
+def calcular_salario(horas, tarifa, bono=0):
+    if horas < 0 or tarifa < 0 or bono < 0:
         return None
-    else:
-        print(nombre)
-        resultado = horas * tarifa
-        salario_final = resultado + bono
-    return salario_final
+    salario_base = horas * tarifa
+    salario_total = salario_base + bono
+    return salario_base, bono, salario_total
 
+horas = float(input("Ingrese las horas trabajadas:  "))
+tarifa = float(input("Ingrese el pago por horas:  "))
+bono = float(input("Ingrese el bono:  "))
 
-for nominas in nomina:
-    print(f"Nombre: {nominas["nombre"]}")
-    print(f"Horas: {nominas["horas"]}")
-    print(f'Tarifa: {nominas["tarifa"]}')
-    print(f"Bono: {nominas["bono"]}")
-    print("=========================")
+resultado = calcular_salario(horas, tarifa, bono)
 
+if resultado is None:
+    print("Los datos ingresados no son validos.")
+else:
+    salario_base, bono, salario_total = resultado
+    print("\n ====== NOMINA DEL TRABAJADOR ========")
+    print(f"Salario base: C$ {salario_base:.2f}")
+    print(f"Bono: C$ {bono:.2f}")
+    print(f"Salario total: C$ {salario_total:.2f}")
 
-
-
-resultado = calcular_salario(nombre="Juan", horas= 8, tarifa= 500, bono=200)
-print(resultado)
