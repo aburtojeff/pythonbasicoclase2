@@ -13,6 +13,25 @@ registrados = [
     {"nombre": "Pablo", "edad": 43, "calificacion": 90}
 ]
 
+def posicionar_sobre_principal(hija, padre, ancho, alto):
+    """
+        Posicionar la ventana hija sobre la ventana padre dependiendo de donde se posiciona 
+        la ventana padre 
+    """
+    padre.update_idletasks()
+    hija.transient(padre)
+    hija.geometry(f"{ancho}x{alto}")
+    hija.update_idletasks()
+
+    px, py = padre.winfo_rootx(), padre.winfo_rooty()
+    pw, ph = padre.winfo_width(), padre.winfo_height()
+
+    x = px + (pw - ancho) // 2
+    y = py + (ph - alto) // 2
+
+    hija.geometry(f"{ancho}x{alto}+{x}+{y}")
+    hija.lift()
+    hija.focus_force()
 
 # ==========================================
 # OPTION 1: REGISTRAR ESTUDIANTES
@@ -34,7 +53,7 @@ def registrar_estudiante():
     # CREAR LA VENTANA HIJA
     ventana_hija = tk.Toplevel(ventana)
     ventana_hija.title("Registrar estudiante")
-    ventana_hija.geometry("400x400")
+    posicionar_sobre_principal(ventana_hija, ventana, 400, 400)
     
     def guardar():
         """
@@ -167,7 +186,7 @@ def mostrar_estudiantes():
     # CREAR LA VENTANA HIJA
     ventana_hija = tk.Toplevel(ventana)
     ventana_hija.title("Lista de estudiantes")
-    ventana_hija.geometry("450x450")
+    posicionar_sobre_principal(ventana_hija, ventana, 400, 400)
     
     # LABEL DE ENCABEZADO
     tk.Label(ventana_hija, text="ESTUDIANTES REGISTRADOS", font=("Arial", 14, "bold")).pack(pady=15)
@@ -218,7 +237,7 @@ def calcular_promedio():
     # CREAR LA VENTANA HIJA
     ventana_hija = tk.Toplevel(ventana)
     ventana_hija.title("Promedio general")
-    ventana_hija.geometry("350x250")
+    posicionar_sobre_principal(ventana_hija, ventana, 400, 400)
 
     if not registrados:
 
@@ -262,7 +281,7 @@ def buscar_estudiante():
     # CREAR LA VENTANA HIJA
     ventana_hija = tk.Toplevel(ventana)
     ventana_hija.title("Buscar estudiante")
-    ventana_hija.geometry("400x350")
+    posicionar_sobre_principal(ventana_hija, ventana, 400, 400)
     
     def buscar():
         """
@@ -390,7 +409,7 @@ ventana.title("SISTEMA DE REGISTRO")
 ventana.geometry("500x550")
 
 # LABEL DEL ENCABEZADO
-tk.Label(ventana, text="SISTEMA DE REGISTRO", font=("Arial", 16, "bold")).pack(pady=20)
+tk.Label(ventana, text="SISTEMA DE REGISTRO", font=("Arial", 16, "bold"),fg=("#08164B")).pack(pady=20)
 
 opciones = [
     "1. Registrar estudiante",
@@ -402,10 +421,10 @@ opciones = [
 
 for opcion in opciones:
 
-    tk.Label(ventana, text=opcion, font=("Times New Roman", 13)).pack(pady=8)
+    tk.Label(ventana, text=opcion, font=("Times New Roman", 13), fg=("#11156E")).pack(pady=8)
 
 # LABEL DE INDICACION 
-tk.Label(ventana, text="Seleccione una opcion:", font=("Arial", 12)).pack(pady=15)
+tk.Label(ventana, text="Seleccione una opcion:", font=("Arial", 12),fg=("#2915AC")).pack(pady=15)
 
 # ENTRY DE INGRESAR UNA OPCION
 entry_elegir_opcion = tk.Entry(ventana, font=("Arial", 13), justify="center")
